@@ -2,6 +2,7 @@
 """Check a research skill release. No dependencies beyond Python's stdlib."""
 
 from pathlib import Path
+import hashlib
 import json
 import re
 import sys
@@ -21,6 +22,10 @@ EXPECTED = {
 REQUIRED = ("README.md", "LICENSE", ".gitignore", "evals/scenarios.md",
             "evals/validation.md")
 PRIVATE_DIRECTORIES = {"research", "outputs", "backups", "work", "private", "project-data"}
+# This is the reviewed, editable template. Other Office files can contain private
+# notes, embedded datasets or images and are still rejected by default.
+BLUE_GOLD_TEMPLATE = "skills/research-ppt/assets/blue-gold.pptx"
+BLUE_GOLD_SHA256 = "3045589081913088c8b90e7284eac7ceaa0a9515c39ed09876f664461ed762a9"
 PRIVATE_PATTERNS = {
     "absolute Windows path": re.compile(r"\b[A-Za-z]:[\\/]"),
     "absolute personal Unix path": re.compile(r"/(?:Users|home)/[^\s/]+/"),
@@ -44,8 +49,10 @@ def check(root):
             errors.append(f"Missing release file: {name}")
     skill_root = root / "skills"
     actual = {p.name for p in skill_root.iterdir() if p.is_dir()} if skill_root.exists() else set()
-    if actual != EXPECTED:
-        errors.append(f"Skill folders differ: {sorted(actual ^ EXPECTED)}")
+    # The separate essay-feedback skill ships alongside the research suite.
+    research_folders = actual - {"dse-essay-feedback"}
+    if research_folders != EXPECTED:
+        errors.append(f"Skill folders differ: {sorted(research_folders ^ EXPECTED)}")
     for name in sorted(EXPECTED):
         folder = skill_root / name
         entry = folder / "SKILL.md"
@@ -75,6 +82,10 @@ def check(root):
              and "__pycache__" not in p.relative_to(root).parts]
     for path in files:
         rel = path.relative_to(root).as_posix()
+        if rel == BLUE_GOLD_TEMPLATE:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != BLUE_GOLD_SHA256:
+                errors.append(f"{rel}: does not match the reviewed PowerPoint template")
+            continue
         if path.suffix not in {".md", ".yaml", ".py", ".json"} and path.name not in {
                 "LICENSE", ".gitignore"}:
             errors.append(f"{rel}: unexpected distribution file type")
@@ -131,7 +142,7 @@ def main():
     if errors:
         print("\n".join(f"FAIL: {error}" for error in errors))
         return 1
-    print(f"PASS: {len(EXPECTED)} skills, {count} text files; structure, "
+    print(f"PASS: {len(EXPECTED)} skills, {count} files; structure, "
           "local links, and configured privacy patterns checked.")
     print("Manual content review and behavioral evaluation are still needed.")
     return 0

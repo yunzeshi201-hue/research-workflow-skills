@@ -18,6 +18,8 @@ Start by describing what you have already done, what you observed, and what you 
 
 ## Quick start
 
+需要蓝金科研汇报版式时，可单独下载五页 PowerPoint 模板，也可安装配套的 `research-ppt` 技能。见[模板下载与使用说明](skills/research-ppt/README.md)。
+
 In a client where the skills are installed, open your research project and describe your field or current work, observations, and desired outcome. Normal task matching can select the coordinator automatically. To choose it explicitly, select **Research Guide** from the skill picker or mention `$research-guide` in Codex. You do not need to paste the internal consultation brief. See the current [skill invocation and installation guidance](https://learn.chatgpt.com/docs/build-skills).
 
 The coordinator first selects the requested route. In the full research route it starts at the earliest unsettled stage and reuses existing accepted decisions. Review each concrete stage result and accept it or ask for changes before the next stage. Standalone learning and paper-analysis tasks have their own scope; they do not alter those stage decisions.
