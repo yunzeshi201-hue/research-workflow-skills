@@ -25,7 +25,7 @@ PRIVATE_DIRECTORIES = {"research", "outputs", "backups", "work", "private", "pro
 # This is the reviewed, editable template. Other Office files can contain private
 # notes, embedded datasets or images and are still rejected by default.
 BLUE_GOLD_TEMPLATE = "skills/research-ppt/assets/blue-gold.pptx"
-BLUE_GOLD_SHA256 = "3045589081913088c8b90e7284eac7ceaa0a9515c39ed09876f664461ed762a9"
+BLUE_GOLD_SHA256 = "4400f9b9de5f4493b177a60ebd2ce2fb2a25f34b6b32384434d5f4b7b2faad26"
 PRIVATE_PATTERNS = {
     "absolute Windows path": re.compile(r"\b[A-Za-z]:[\\/]"),
     "absolute personal Unix path": re.compile(r"/(?:Users|home)/[^\s/]+/"),
