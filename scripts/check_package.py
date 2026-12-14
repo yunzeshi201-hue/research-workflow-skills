@@ -11,7 +11,7 @@ import sys
 EXPECTED = {
     "research-guide",
     "research-field-map",
-    "research-foundations",
+    "researchskills",
     "research-question",
     "research-test-design",
     "research-paper-library",
@@ -49,8 +49,8 @@ def check(root):
             errors.append(f"Missing release file: {name}")
     skill_root = root / "skills"
     actual = {p.name for p in skill_root.iterdir() if p.is_dir()} if skill_root.exists() else set()
-    # The separate essay-feedback skill ships alongside the research suite.
-    research_folders = actual - {"dse-essay-feedback"}
+    # The separate essay skill and the archived foundations entry remain available.
+    research_folders = actual - {"dse-essay-feedback", "research-foundations"}
     if research_folders != EXPECTED:
         errors.append(f"Skill folders differ: {sorted(research_folders ^ EXPECTED)}")
     for name in sorted(EXPECTED):
